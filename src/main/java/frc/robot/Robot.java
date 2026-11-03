@@ -43,7 +43,7 @@ public class Robot extends LoggedRobot {
   private RobotContainer robotContainer;
   
   final CommandXboxController primaryController = new CommandXboxController(0);
-  final SparkMax motor = new SparkMax(2, MotorType.kBrushless);
+  final SparkMax motor = new SparkMax(1, MotorType.kBrushless);
 
   public Robot() {
     SparkMaxConfig config = new SparkMaxConfig();
@@ -150,7 +150,11 @@ public class Robot extends LoggedRobot {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-    motor.set(primaryController.getRightY());
+    if(primaryController.b().getAsBoolean()) {
+      motor.set(primaryController.getRightY() * 0.01);
+    } else {
+      motor.set(primaryController.getRightY() * 0.5);
+    }
   }
 
   @Override
