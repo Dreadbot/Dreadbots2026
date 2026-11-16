@@ -66,7 +66,6 @@ public class Hood extends SubsystemBase {
             io.setPosition(0);
             if (pidVoltage < 0) pidVoltage = 0;
         }
-        // Set the motor voltage
         io.setVoltage(pidVoltage);
         // Log relevant information for debugging and analysis
         Logger.recordOutput("Hood/AtSetpoint", atSetpoint());
